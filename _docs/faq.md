@@ -4,7 +4,8 @@ title: "KafScale FAQ: Compatibility, Licensing, and S3"
 description: Common questions about KafScale, Kafka compatibility, and S3 durability.
 permalink: /faq/
 nav_title: FAQ
-nav_order: 10
+nav_order: 720
+nav_group: Project
 ---
 
 # FAQ
@@ -155,7 +156,7 @@ When S3 latency exceeds thresholds, brokers enter `DEGRADED` state. If S3 become
 
 ### Can I use existing Kafka clients?
 
-Yes. KafScale implements the Kafka wire protocol for core APIs. Standard Kafka clients work. Producers must set `enable.idempotence=false`, because KafScale does not implement `InitProducerId`.
+Yes. KafScale implements the Kafka wire protocol for core APIs. Standard Kafka clients work. From v2.1.0, default nontransactional idempotent producers work (`InitProducerId` is implemented). Leave `transactional.id` unset and use `acks=all`. On older releases, set `enable.idempotence=false` and upgrade every broker and proxy before enabling idempotence.
 
 Tested clients include kafka-python, franz-go, librdkafka, Sarama, and the official Java client.
 
@@ -163,7 +164,7 @@ Tested clients include kafka-python, franz-go, librdkafka, Sarama, and the offic
 
 KafScale supports 21 Kafka APIs covering produce, fetch, metadata, and consumer group operations. See [Protocol](/protocol/) for the complete compatibility matrix.
 
-Not supported: transactions (exactly-once semantics), compacted topics, and the admin API for ACLs.
+Not supported: transactions (exactly-once semantics), compacted topics, and the admin API for ACLs. Nontransactional idempotent producers are supported from v2.1.0.
 
 ### Can I migrate from Kafka to KafScale?
 
@@ -179,7 +180,7 @@ Yes, for workloads that do not use transactions or compacted topics. Copy topics
 
 ### Does Bento work with KafScale?
 
-Yes. Use the Bento `kafka_franz` input and output and set `idempotent_write: false` on the output. See [Bento with KafScale](/bento/).
+Yes. Use the Bento `kafka_franz` input and output. From v2.1.0 the default `idempotent_write: true` works when every broker and proxy is on v2.1.0 or later. On older releases, set `idempotent_write: false`. See [Bento with KafScale](/bento/).
 
 ### Do consumer groups work?
 
@@ -210,7 +211,7 @@ This architecture is ideal for AI/ML pipelines where you need to replay large vo
 
 ### Can I build custom processors?
 
-Yes. The `.kfs` segment format is documented, and processors coordinate via etcd for offset tracking. See [Building Processors](https://github.com/KafScale/platform/tree/main/addons/processors/skeleton) for the SDK and examples.
+Yes. The `.kfs` segment format is documented, and processors coordinate via etcd for offset tracking. See [Building Processors](https://github.com/KafScale/platform/tree/v2.3.0/addons/processors/skeleton) for the SDK and examples.
 
 ---
 
@@ -350,6 +351,10 @@ Yes, at the proxy. Clients present a certificate with a URI SAN, and `principals
 ### Does KafScale support authentication?
 
 Yes, with mTLS at the proxy. SASL is not supported, so set Kafka clients to `security.protocol=SSL` with a keystore and truststore. Without proxy mTLS, ACLs use `client.id` or network identity, which is not authentication.
+
+### Is KafScale quantum resistant?
+
+Not fully yet. Since v2.3.0 the proxy negotiates hybrid post-quantum key exchange with Go's crypto/tls, logs and counts what every client negotiated, and with the optional guard on and the `pq-strict` profile it rejects clients that do not offer ML-KEM-1024. This protects Kafka and LFS traffic from harvest now, decrypt later attacks. Certificates are still classical, and traffic inside the cluster is not encrypted yet. See [Is KafScale quantum resistant?](/quantum-resistant/) and the [how-to](/howto/quantum-ready-encryption/).
 
 ### Is data encrypted at rest?
 

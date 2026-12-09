@@ -21,7 +21,7 @@ description: Kafka-compatible streaming with stateless brokers, S3-native storag
       </a>
     </div>
     <div class="hero-actions">
-      <a class="button" href="/quickstart/">Get started</a>
+      <a class="button" href="/local-quickstart/">Get started</a>
       <a class="button secondary" href="https://github.com/KafScale/platform" target="_blank" rel="noreferrer">View on GitHub</a>
     </div>
   </div>
@@ -43,7 +43,26 @@ description: Kafka-compatible streaming with stateless brokers, S3-native storag
 </section>
 
 <section class="section demo-teaser">
-  <p><a href="/demos/">See all demos</a> for the CLI, schema registry, MCP and ops walkthroughs.</p>
+  <p><a href="/demos/">See all demos</a> for the CLI, schema registry, MCP, ops and processor walkthroughs.</p>
+</section>
+
+<section class="section">
+  <h2>What's new in v2.2.0</h2>
+  <p>The current release is <a href="/releases/v2.2.0/">v2.2.0</a>.</p>
+  <div class="grid grid-3x2">
+    <div class="card">
+      <h3>Kafka tools work as usual</h3>
+      <p>Create topics without counts, change topic configs with <code>kafka-configs.sh --alter</code>, look up offsets by time, and reset groups with <code>--to-datetime</code>. The Kafka CLI, kcat and Kpow were checked against v2.2.0. <a href="/kafka-tools/">Kafka tools</a></p>
+    </div>
+    <div class="card">
+      <h3>Faster SQL scans</h3>
+      <p>A cold query now reads each segment once. Parallel reads, a segment cache and a decompression limit are configurable. Gzip, snappy, lz4 and zstd batches decode in both the SQL and Iceberg processors. <a href="/processors/sql/">SQL processor</a></p>
+    </div>
+    <div class="card">
+      <h3>Iceberg tables on Cloudflare R2</h3>
+      <p>The Iceberg processor writes topics into R2 Data Catalog. A how-to covers the bucket, Helm values, etcd snapshots and a DuckDB query. <a href="/howto/cloudflare-r2/">R2 how-to</a> · <a href="/releases/v2.2.0/">Release notes</a></p>
+    </div>
+  </div>
 </section>
 
 <section class="section">

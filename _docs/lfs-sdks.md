@@ -3,9 +3,9 @@ layout: doc
 title: "KafScale LFS Client SDKs: Java, Python, and JavaScript"
 description: Multi-language SDKs for producing and consuming large files via KafScale LFS.
 permalink: /lfs-sdks/
-nav_title: LFS SDKs
-nav_order: 3
-nav_group: LFS
+nav_title: SDKs
+nav_order: 200
+nav_group: Large files
 ---
 
 <!--
@@ -34,7 +34,7 @@ KafScale provides LFS client SDKs in four languages. Each SDK handles envelope e
 The Go SDK lives in `pkg/lfs/` and is used internally by the LFS proxy, console, and processors.
 
 ```go
-import "github.com/KafScale/platform/pkg/lfs"
+import "github.com/KafScale/platform/v2/pkg/lfs"
 
 // Produce a large file through the LFS proxy HTTP API.
 producer := lfs.NewProducer("http://localhost:8080")
@@ -141,7 +141,7 @@ const file = document.getElementById('fileInput').files[0];
 await producer.upload(file.name, file);
 ```
 
-See the E72 browser demo (`examples/E72_browser-lfs-sdk-demo/`) for a complete single-page application.
+See the [E72 browser demo](https://github.com/KafScale/onboarding-tutorials/tree/main/tutorial/E72_browser-lfs-sdk-demo/) for a complete single-page application.
 
 ## Demo applications
 
